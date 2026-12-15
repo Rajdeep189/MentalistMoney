@@ -27,12 +27,16 @@ class _VirtualCardViewState extends State<VirtualCardView> with SingleTickerProv
     return AspectRatio(
       aspectRatio: 1.58,
       child: GestureDetector(
-        onTap: () => flip.isDismissed ? flip.forward() : flip.reverse(),
+        onTap: () {
+          HapticFeedback.selectionClick();
+          flip.isDismissed ? flip.forward() : flip.reverse();
+        },
         child: AnimatedBuilder(
           animation: flip,
           builder: (context, _) {
-            final back = flip.value >= .5;
-            final transform = Matrix4.identity()..setEntry(3, 2, .001)..rotateY(math.pi * flip.value);
+            final progress = Curves.easeInOutCubic.transform(flip.value);
+            final back = progress >= .5;
+            final transform = Matrix4.identity()..setEntry(3, 2, .001)..rotateY(math.pi * progress);
             final side = Transform(
               alignment: Alignment.center,
               transform: back ? (Matrix4.identity()..rotateY(math.pi)) : Matrix4.identity(),
@@ -75,7 +79,7 @@ class _VirtualCardViewState extends State<VirtualCardView> with SingleTickerProv
     Row(children: [_chip(), const SizedBox(width: 12), Transform.rotate(angle: math.pi / 2, child: Icon(Icons.wifi_rounded, color: Colors.white.withValues(alpha: .78), size: 27))]),
     const Spacer(),
     Row(children: [
-      Expanded(child: InkWell(onTap: () => setState(() => showNumber = !showNumber), onLongPress: () => _copy(card.cardNumber), child: Text(showNumber ? _group(card.cardNumber) : '${card.cardNumber.length >= 4 ? card.cardNumber.substring(0, 4) : "4532"} •••• •••• ${card.lastFour}', style: const TextStyle(color: Colors.white, fontSize: 17, letterSpacing: 1.4)))),
+      Expanded(child: InkWell(onTap: () => setState(() => showNumber = !showNumber), onLongPress: () => _copy(card.cardNumber), child: Text(showNumber ? _group(card.cardNumber) : '${card.cardNumber.length >= 4 ? card.cardNumber.substring(0, 4) : "4532"} •••• •••• ${card.lastFour}', style: const TextStyle(color: Colors.white, fontSize: 17, letterSpacing: 1.4, fontFamily: 'JetBrainsMono', fontFeatures: [FontFeature.tabularFigures()])))),
       IconButton(visualDensity: VisualDensity.compact, onPressed: () => _copy(card.cardNumber), icon: const Icon(Icons.copy_rounded, color: Colors.white70, size: 18), tooltip: 'Copy card number'),
     ]),
     const SizedBox(height: 4),

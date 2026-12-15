@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:moneyman/data/db/app_database.dart';
-import 'package:moneyman/data/models/models.dart';
-import 'package:moneyman/data/repositories/account_repository.dart';
-import 'package:moneyman/data/repositories/achievement_repository.dart';
-import 'package:moneyman/data/repositories/bill_repository.dart';
-import 'package:moneyman/data/repositories/budget_repository.dart';
-import 'package:moneyman/data/repositories/category_repository.dart';
-import 'package:moneyman/data/repositories/goal_repository.dart';
-import 'package:moneyman/data/repositories/split_repository.dart';
-import 'package:moneyman/data/repositories/stats_repository.dart';
-import 'package:moneyman/data/repositories/transaction_repository.dart';
+import 'package:vaulta/data/db/app_database.dart';
+import 'package:vaulta/data/models/models.dart';
+import 'package:vaulta/data/repositories/account_repository.dart';
+import 'package:vaulta/data/repositories/achievement_repository.dart';
+import 'package:vaulta/data/repositories/bill_repository.dart';
+import 'package:vaulta/data/repositories/budget_repository.dart';
+import 'package:vaulta/data/repositories/category_repository.dart';
+import 'package:vaulta/data/repositories/goal_repository.dart';
+import 'package:vaulta/data/repositories/split_repository.dart';
+import 'package:vaulta/data/repositories/stats_repository.dart';
+import 'package:vaulta/data/repositories/transaction_repository.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 /// Exercises the real schema, seeds and repositories against an in-memory

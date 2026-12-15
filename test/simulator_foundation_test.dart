@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:moneyman/core/database/db_helper.dart';
-import 'package:moneyman/core/database/local_prefs.dart';
-import 'package:moneyman/core/theme/theme_controller.dart';
-import 'package:moneyman/core/utils/currency_formatter.dart';
-import 'package:moneyman/models/bank_account.dart';
+import 'package:vaulta/core/database/db_helper.dart';
+import 'package:vaulta/core/database/local_prefs.dart';
+import 'package:vaulta/core/theme/theme_controller.dart';
+import 'package:vaulta/core/utils/currency_formatter.dart';
+import 'package:vaulta/models/bank_account.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -19,13 +19,13 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final prefs = await LocalPrefs.open();
     final first = ThemeController(prefs);
-    await first.setStyle(BankStyle.obsidianGlass);
-    await first.setAccent(BankAccent.tealCyan);
+    await first.setStyle(BankStyle.midnightGlass);
+    await first.setAccent(BankAccent.cobaltBlue);
     await first.setBankName('Demo Bank');
     await first.setCurrency(AppCurrency.gbp);
     final second = ThemeController(prefs);
-    expect(second.state.style, BankStyle.obsidianGlass);
-    expect(second.state.accent, BankAccent.tealCyan);
+    expect(second.state.style, BankStyle.midnightGlass);
+    expect(second.state.accent, BankAccent.cobaltBlue);
     expect(second.state.bankName, 'Demo Bank');
     expect(second.state.currency, AppCurrency.gbp);
     first.dispose();

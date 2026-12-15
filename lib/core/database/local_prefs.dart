@@ -1,15 +1,11 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Only presentation preferences are stored here; financial data lives in SQLite.
-class LocalPrefs {
-  LocalPrefs(this._prefs);
-  final SharedPreferences _prefs;
+import 'prefs_service.dart';
 
-  static Future<LocalPrefs> open() async => LocalPrefs(await SharedPreferences.getInstance());
-  String? getString(String key) => _prefs.getString(key);
-  Future<void> setString(String key, String value) async {
-    if (!await _prefs.setString(key, value)) {
-      throw StateError('Unable to persist preference: $key');
-    }
-  }
+/// Backwards-compatible local preference service used by existing providers.
+class LocalPrefs extends PrefsService {
+  LocalPrefs(SharedPreferences preferences) : super(preferences);
+
+  static Future<LocalPrefs> open() async =>
+      LocalPrefs(await SharedPreferences.getInstance());
 }

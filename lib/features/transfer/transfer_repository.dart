@@ -43,13 +43,13 @@ Future<void> commitDemoTransfer(DbHelper helper, {required bool allowOverdraft, 
       if (destination.id == source.id || destination.currency != source.currency) throw StateError('Invalid destination');
       final toRows = await txn.query('accounts', where: 'id = ?', whereArgs: [destination.id]);
       if (toRows.isEmpty) throw StateError('Destination account no longer exists');
-      await txn.rawUpdate('UPDATE accounts SET balance_minor = balance_minor - ? WHERE id = ?', [amountMinor, source.id]);
-      await txn.rawUpdate('UPDATE accounts SET balance_minor = balance_minor + ? WHERE id = ?', [amountMinor, destination.id]);
+      await txn.rawUpdate('UPDATE accounts SET balance_minor = balance_minor - ?, balance = balance - ? WHERE id = ?', [amountMinor, amountMinor, source.id]);
+      await txn.rawUpdate('UPDATE accounts SET balance_minor = balance_minor + ?, balance = balance + ? WHERE id = ?', [amountMinor, amountMinor, destination.id]);
       await txn.insert('transactions', BankTransaction(id: IdGenerator.create(), accountId: source.id, description: '$description · Ref $reference', amountMinor: amountMinor, type: 'debit', createdAt: now).toMap());
       await txn.insert('transactions', BankTransaction(id: IdGenerator.create(), accountId: destination.id, description: '$description · Ref $reference', amountMinor: amountMinor, type: 'credit', createdAt: now).toMap());
     } else {
       final next = balance + (credit ? amountMinor : -amountMinor);
-      await txn.update('accounts', {'balance_minor': next}, where: 'id = ?', whereArgs: [source.id]);
+      await txn.update('accounts', {'balance_minor': next, 'balance': next}, where: 'id = ?', whereArgs: [source.id]);
       await txn.insert('transactions', BankTransaction(id: IdGenerator.create(), accountId: source.id, description: '$description · Ref $reference', amountMinor: amountMinor, type: credit ? 'credit' : 'debit', createdAt: now).toMap());
     }
   });

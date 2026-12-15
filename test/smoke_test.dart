@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:moneyman/core/l10n/l10n.dart';
-import 'package:moneyman/core/theme/app_colors.dart';
-import 'package:moneyman/core/theme/app_text_styles.dart';
-import 'package:moneyman/core/theme/app_theme.dart';
-import 'package:moneyman/core/utils/calc_parser.dart';
-import 'package:moneyman/core/utils/money.dart';
-import 'package:moneyman/data/models/app_settings.dart';
-import 'package:moneyman/providers/app_providers.dart';
-import 'package:moneyman/widgets/app_card.dart';
-import 'package:moneyman/widgets/category_icon.dart';
-import 'package:moneyman/widgets/amount_text.dart';
-import 'package:moneyman/widgets/progress_widgets.dart';
+import 'package:vaulta/core/l10n/l10n.dart';
+import 'package:vaulta/core/theme/app_colors.dart';
+import 'package:vaulta/core/theme/app_text_styles.dart';
+import 'package:vaulta/core/theme/app_theme.dart';
+import 'package:vaulta/core/utils/calc_parser.dart';
+import 'package:vaulta/core/utils/money.dart';
+import 'package:vaulta/data/models/app_settings.dart';
+import 'package:vaulta/providers/app_providers.dart';
+import 'package:vaulta/widgets/app_card.dart';
+import 'package:vaulta/widgets/category_icon.dart';
+import 'package:vaulta/widgets/amount_text.dart';
+import 'package:vaulta/widgets/progress_widgets.dart';
 
 void main() {
   setUp(() {

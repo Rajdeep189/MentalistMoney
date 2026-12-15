@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:moneyman/core/database/db_helper.dart';
-import 'package:moneyman/features/transfer/transfer_repository.dart';
-import 'package:moneyman/models/bank_account.dart';
+import 'package:vaulta/core/database/db_helper.dart';
+import 'package:vaulta/features/transfer/transfer_repository.dart';
+import 'package:vaulta/models/bank_account.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {

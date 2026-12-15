@@ -15,7 +15,7 @@
 
 
     <application
-        android:label="Aura Bank Demo"
+        android:label="Vaulta"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:enableOnBackInvokedCallback="true"

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'core/database/local_prefs.dart';
 import 'core/theme/bank_theme.dart';
+import 'core/theme/mesh_background.dart';
 import 'core/theme/theme_controller.dart';
 import 'features/shell/main_shell.dart';
 import 'features/onboarding/onboarding_screen.dart';
@@ -46,6 +47,10 @@ class SimulatorApp extends ConsumerWidget {
       title: appearance.bankName,
       debugShowCheckedModeBanner: false,
       theme: BankTheme.build(appearance),
+      builder: (context, child) => MeshBackground(
+        style: appearance.style,
+        child: child ?? const SizedBox.shrink(),
+      ),
       routerConfig: _router,
     );
   }

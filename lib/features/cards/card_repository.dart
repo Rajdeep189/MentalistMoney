@@ -42,7 +42,8 @@ Future<void> commitCreditCardBill(DbHelper helper, {required VirtualCard card, r
     final linkedRows = await txn.query('accounts', where: 'id = ?', whereArgs: [currentCard.accountId]);
     if (linkedRows.isNotEmpty && linkedRows.single['currency'] != account.currency) throw StateError('Use an account with the card currency');
     if (account.balanceMinor < due) throw StateError('Insufficient balance');
-    await txn.update('accounts', {'balance_minor': account.balanceMinor - due}, where: 'id = ?', whereArgs: [account.id]);
+    final nextBalance = account.balanceMinor - due;
+    await txn.update('accounts', {'balance_minor': nextBalance, 'balance': nextBalance}, where: 'id = ?', whereArgs: [account.id]);
     await txn.update('cards', {'used_balance_minor': 0}, where: 'id = ?', whereArgs: [card.id]);
     await txn.insert('transactions', BankTransaction(
       id: IdGenerator.create(),

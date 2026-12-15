@@ -7,8 +7,8 @@ import 'app_colors.dart';
 class AppTextStyles {
   AppTextStyles._();
 
-  static const String family = 'Poppins';
-  static const String serifFamily = 'Poppins';
+  static const String family = 'PlusJakartaSans';
+  static const String serifFamily = 'PlusJakartaSans';
 
   static const List<FontFeature> tabular = <FontFeature>[
     FontFeature.tabularFigures(),

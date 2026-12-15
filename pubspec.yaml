@@ -1,5 +1,5 @@
-name: moneyman
-description: "MoneyMan - Track every Money. Own your money. Offline-first personal finance app."
+name: vaulta
+description: "Vaulta — a private, offline-first personal finance simulator."
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -24,6 +24,7 @@ dependencies:
   go_router: ^14.8.1
   google_fonts: ^6.2.1
   qr_flutter: ^4.1.0
+  barcode_widget: ^2.0.4
   printing: ^5.13.4
 
   # Charts
@@ -74,4 +75,12 @@ flutter:
     - family: Prata
       fonts:
         - asset: assets/fonts/Prata-Regular.ttf
+          weight: 400
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Variable.ttf
+          weight: 400
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Variable.ttf
           weight: 400

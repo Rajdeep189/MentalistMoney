@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:moneyman/core/database/local_prefs.dart';
-import 'package:moneyman/core/theme/theme_controller.dart';
-import 'package:moneyman/core/utils/amount_parser.dart';
-import 'package:moneyman/providers/session_provider.dart';
+import 'package:vaulta/core/database/local_prefs.dart';
+import 'package:vaulta/core/theme/theme_controller.dart';
+import 'package:vaulta/core/utils/amount_parser.dart';
+import 'package:vaulta/providers/session_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
