@@ -178,33 +178,33 @@ jobs:
       - name: Rename artifact
         run: |
           mkdir -p dist
-          cp build/app/outputs/flutter-apk/app-release.apk dist/MoneyMan-1.0.0.apk
+          cp build/app/outputs/flutter-apk/app-release.apk dist/Vaulta-1.0.0.apk
           ls -lh dist
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MoneyMan-apk
-          path: dist/MoneyMan-1.0.0.apk
+          name: Vaulta-apk
+          path: dist/Vaulta-1.0.0.apk
           if-no-files-found: error
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0
-          name: MoneyMan v1.0.0
+          name: Vaulta v1.0.0
           body: |
-            MoneyMan — Track every Money. Own your money.
+            Vaulta — a private, offline-first personal finance simulator.
 
             A fully offline, privacy-first personal finance app built with Flutter.
 
             **Install**
-            1. Download `MoneyMan-1.0.0.apk` below.
+            1. Download `Vaulta-1.0.0.apk` below.
             2. Allow "Install unknown apps" for your browser/file manager.
             3. Open the file and install.
 
             Debug-signed release build — intended for direct sideloading, not the Play Store.
-          files: dist/MoneyMan-1.0.0.apk
+          files: dist/Vaulta-1.0.0.apk
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

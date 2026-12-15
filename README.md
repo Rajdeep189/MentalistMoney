@@ -1,4 +1,4 @@
-> **Simulator foundation:** The Android entry point now launches the offline Aura banking demo. See [SIMULATOR.md](SIMULATOR.md) for its scope, limitations, and setup. The documentation below describes the previous MoneyMan app retained in this repository.
+> **Simulator foundation:** The Android entry point now launches the offline Vaulta banking simulator. See [SIMULATOR.md](SIMULATOR.md) for its scope, limitations, and setup. The documentation below describes the previous MoneyMan app retained in this repository.
 
 # MoneyMan
 
@@ -37,10 +37,10 @@ Serif face: [Prata](https://github.com/cyrealtype/Prata) by Cyreal, licensed und
 
 ## Download the APK
 
-**Direct link:** https://github.com/Rajdeep189/MentalistMoney/releases/download/v1.0.0/MoneyMan-1.0.0.apk
+**Direct link:** https://github.com/Rajdeep189/MentalistMoney/releases/download/v1.0.0/Vaulta-1.0.0.apk
 
 1. Open **[Releases](../../releases/latest)** (or the direct link above).
-2. Download `MoneyMan-1.0.0.apk` (~65 MB, universal APK for arm64 / armv7 / x86_64).
+2. Download `Vaulta-1.0.0.apk` (~65 MB, universal APK for arm64 / armv7 / x86_64).
 3. On your phone allow **Install unknown apps** for the browser or file manager you used.
 4. Open the downloaded file → **Install**.
 
