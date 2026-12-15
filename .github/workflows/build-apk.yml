@@ -38,7 +38,35 @@ jobs:
         run: flutter --version
 
       - name: Install dependencies
-        run: flutter pub get
+        run: |
+          set +e
+          flutter pub get -v > pub-get.log 2>&1
+          status=$?
+          tail -n 250 pub-get.log
+          if [ $status -ne 0 ]; then
+            python3 - <<'PY'
+          import json, os, urllib.request
+          body = open('pub-get.log').read()[-55000:]
+          payload = {'title': 'Dependency resolution report', 'body': '```\n' + body + '\n```'}
+          req = urllib.request.Request(
+              'https://api.github.com/repos/%s/issues' % os.environ['GITHUB_REPOSITORY'],
+              data=json.dumps(payload).encode(),
+              headers={
+                  'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'],
+                  'Accept': 'application/vnd.github+json',
+                  'Content-Type': 'application/json',
+              },
+              method='POST',
+          )
+          try:
+              urllib.request.urlopen(req)
+          except Exception as exc:
+              print('Could not publish dependency diagnostics:', exc)
+          PY
+            exit $status
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Analyze
         run: |
