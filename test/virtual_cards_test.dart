@@ -60,8 +60,9 @@ void main() {
     final active = frozen.copyWith(frozen: false, status: 'active');
     await db.update('cards', active.id, active.toMap());
     const poor = BankAccount(id: 'savings', name: 'Everyday', accountNumber: '1111', currency: 'INR', balanceMinor: 1000, type: 'Savings');
+    await db.update('accounts', poor.id, poor.toMap());
     await expectLater(commitCreditCardBill(db, card: active, paymentAccount: poor), throwsStateError);
-    expect(BankAccount.fromMap((await db.all('accounts')).single).balanceMinor, 900000);
+    expect(BankAccount.fromMap((await db.all('accounts')).single).balanceMinor, 1000);
     expect(VirtualCard.fromMap((await db.all('cards')).single).usedBalanceMinor, 125000);
     expect(await db.all('transactions'), isEmpty);
   });
