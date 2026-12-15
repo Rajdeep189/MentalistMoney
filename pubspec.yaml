@@ -27,7 +27,7 @@ dependencies:
   printing: ^5.13.4
 
   # Charts
-  fl_chart: ^0.68.0
+  fl_chart: ^1.3.2
   intl: any
 
   # Security
