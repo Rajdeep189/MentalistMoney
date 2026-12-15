@@ -76,8 +76,10 @@ jobs:
           tail -n 250 analyze.log
           if [ $status -ne 0 ]; then
             python3 - <<'PY'
-          import json, os, urllib.request
-          body = open('analyze.log').read()[-55000:]
+          import json, os, re, urllib.request
+          full_log = open('analyze.log').read()
+          error_lines = [line for line in full_log.splitlines() if re.search(r'(^|\s)error\s+•', line, re.IGNORECASE)]
+          body = 'Error-level diagnostics:\n' + ('\n'.join(error_lines) if error_lines else 'No error-level diagnostics found.') + '\n\nAnalyzer output tail:\n' + full_log[-32000:]
           payload = {
               'title': 'Compile report: analyzer errors',
               'body': '```\n' + body + '\n```',
