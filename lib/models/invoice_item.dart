@@ -75,7 +75,7 @@ class InvoiceItem {
 
   factory InvoiceItem.fromMap(Map<String, Object?> map) {
     final rawItems = map['line_items_json'] as String? ?? '[]';
-    final List<InvoiceLineItem> parsedItems;
+    var parsedItems = const <InvoiceLineItem>[];
     try {
       final decoded = jsonDecode(rawItems);
       parsedItems = decoded is List

@@ -49,7 +49,7 @@ void main() {
       name: 'Emergency fund',
       targetAmount: 1000000,
       savedAmount: 125000,
-      linkedAccountId: account.id,
+      linkedAccountId: 'account-1',
     );
     await db.saveSavingsBox(box);
     final storedBox = SavingsBox.fromMap((await db.all('savings_boxes')).single);
@@ -66,7 +66,7 @@ void main() {
       totalInstallments: 12,
       dueDate: DateTime.utc(2026, 12, 31),
       frequency: 'Monthly',
-      linkedAccountId: account.id,
+      linkedAccountId: 'account-1',
     );
     await db.saveDebt(debt);
     expect(DebtItem.fromMap((await db.all('debts')).single).remainingInstallments, 10);

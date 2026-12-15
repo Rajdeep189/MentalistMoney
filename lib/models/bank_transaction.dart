@@ -2,7 +2,7 @@ class BankTransaction {
   const BankTransaction({
     required this.id,
     required this.accountId,
-    required this.description,
+    required String description,
     required this.amountMinor,
     required this.type,
     required this.createdAt,
