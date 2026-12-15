@@ -13,6 +13,19 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
+// Flutter plugins inherit their own Android module compileSdk values, which can
+// lag behind the app's SDK and newer AndroidX AAR requirements. Keep every
+// Android subproject on the same installed compile SDK as the application.
+subprojects {
+    afterEvaluate { project ->
+        if (project.hasProperty("android")) {
+            project.android {
+                compileSdkVersion 36
+            }
+        }
+    }
+}
+
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
