@@ -22,7 +22,7 @@ class LocalAlerts {
     if (delaySeconds == 0) {
       await _plugin.show(DateTime.now().millisecondsSinceEpoch ~/ 1000, title, body, details);
     } else {
-      await _plugin.zonedSchedule(DateTime.now().millisecondsSinceEpoch ~/ 1000, title, body, tz.TZDateTime.now(tz.local).add(Duration(seconds: delaySeconds)), details, androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle);
+      await _plugin.zonedSchedule(DateTime.now().millisecondsSinceEpoch ~/ 1000, title, body, tz.TZDateTime.now(tz.local).add(Duration(seconds: delaySeconds)), details, androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle, uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime);
     }
   }
 }

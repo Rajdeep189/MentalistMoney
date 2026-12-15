@@ -22,7 +22,7 @@ class SessionController extends StateNotifier<SessionState> {
   // A salted verifier avoids storing the PIN in plaintext, but a four-digit PIN
   // is inherently weak and these preferences are not hardware-backed storage.
   static String _digest(String pin, String salt) {
-    var bytes = utf8.encode('$salt:$pin');
+    List<int> bytes = utf8.encode('$salt:$pin');
     for (var i = 0; i < 20000; i++) { bytes = sha256.convert(bytes).bytes; }
     return base64Encode(bytes);
   }
