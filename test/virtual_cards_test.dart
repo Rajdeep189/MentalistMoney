@@ -75,6 +75,9 @@ void main() {
       onCreate: (database, version) async {
         await database.execute("CREATE TABLE accounts (id TEXT PRIMARY KEY, name TEXT NOT NULL, account_number TEXT NOT NULL, currency TEXT NOT NULL, balance_minor INTEGER NOT NULL, type TEXT NOT NULL DEFAULT 'Savings', ifsc TEXT NOT NULL DEFAULT '')");
         await database.execute("CREATE TABLE cards (id TEXT PRIMARY KEY, account_id TEXT NOT NULL, label TEXT NOT NULL, last_four TEXT NOT NULL, status TEXT NOT NULL)");
+        await database.execute("CREATE TABLE transactions (id TEXT PRIMARY KEY, account_id TEXT NOT NULL, description TEXT NOT NULL, amount_minor INTEGER NOT NULL, type TEXT NOT NULL, created_at TEXT NOT NULL)");
+        await database.execute("CREATE TABLE beneficiaries (id TEXT PRIMARY KEY, name TEXT NOT NULL, account_number TEXT NOT NULL, bank_name TEXT NOT NULL, routing_code TEXT NOT NULL)");
+        await database.execute("CREATE TABLE deposits (id TEXT PRIMARY KEY, account_id TEXT NOT NULL, type TEXT NOT NULL, principal_minor INTEGER NOT NULL, interest_rate REAL NOT NULL, maturity_date TEXT NOT NULL)");
         await database.insert('accounts', {'id': 'old-account', 'name': 'Main', 'account_number': '1234', 'currency': 'INR', 'balance_minor': 50000});
         await database.insert('cards', {'id': 'old-card', 'account_id': 'old-account', 'label': 'Legacy', 'last_four': '2468', 'status': 'active'});
       },
