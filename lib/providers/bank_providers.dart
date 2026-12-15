@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/database/db_helper.dart';
 import '../models/bank_account.dart';
 import '../models/bank_transaction.dart';
+import '../models/virtual_card.dart';
 import '../core/utils/id_generator.dart';
 
 final bankDatabaseProvider = Provider<DbHelper>((ref) {
@@ -55,4 +56,19 @@ Future<void> changeBalance(WidgetRef ref, BankAccount account, int amount, Strin
   });
   await ref.read(bankAccountsProvider.notifier).reload();
   await ref.read(bankTransactionsProvider.notifier).reload();
+}
+
+final virtualCardsProvider = StateNotifierProvider<VirtualCardsController, AsyncValue<List<VirtualCard>>>((ref) => VirtualCardsController(ref.watch(bankDatabaseProvider)));
+class VirtualCardsController extends StateNotifier<AsyncValue<List<VirtualCard>>> {
+  VirtualCardsController(this.db) : super(const AsyncValue.loading()) { reload(); }
+  final DbHelper db;
+  Future<void> reload() async {
+    state = await AsyncValue.guard(() async => (await db.all('cards')).map(VirtualCard.fromMap).toList());
+  }
+  Future<void> save(VirtualCard card) async {
+    final changed = await db.update('cards', card.id, card.toMap());
+    if (changed == 0) await db.insert('cards', card.toMap());
+    await reload();
+  }
+  Future<void> remove(String id) async { await db.delete('cards', id); await reload(); }
 }

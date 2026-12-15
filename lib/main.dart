@@ -12,6 +12,7 @@ import 'features/transfer/send_money_hub.dart';
 import 'features/transfer/qr_pay_screen.dart';
 import 'features/transfer/receive_money_screen.dart';
 import 'features/transfer/beneficiary_manager.dart';
+import 'features/cards/cards_home_screen.dart';
 import 'providers/session_provider.dart';
 import 'features/settings/settings_screen.dart';
 
@@ -28,10 +29,11 @@ Future<void> main() async {
 final _router = GoRouter(routes: [
   GoRoute(path: '/', builder: (context, state) => const SessionGate(), routes: [
     GoRoute(path: 'settings', builder: (context, state) => const BankSettingsScreen()),
-    GoRoute(path: 'action/:title', builder: (context, state) { final title = state.pathParameters['title'] ?? 'Services'; if (title == 'Send Money' || title == 'Self Transfer') return SendMoneyHub(key: ValueKey(title), initialMode: title == 'Self Transfer' ? 2 : 0); if (title == 'Scan & Pay') return const QrPayScreen(initialTab: 1); if (title == 'Receive') return const ReceiveMoneyScreen(); return ActionScreen(title: title); }),
+    GoRoute(path: 'action/:title', builder: (context, state) { final title = state.pathParameters['title'] ?? 'Services'; if (title == 'Send Money' || title == 'Self Transfer') return SendMoneyHub(key: ValueKey(title), initialMode: title == 'Self Transfer' ? 2 : 0); if (title == 'Scan & Pay') return const QrPayScreen(initialTab: 1); if (title == 'Receive') return const ReceiveMoneyScreen(); if (title == 'Cards') return const CardsHomeScreen(); return ActionScreen(title: title); }),
     GoRoute(path: 'beneficiaries', builder: (context, state) => const BeneficiaryManager()),
     GoRoute(path: 'qr', builder: (context, state) => const QrPayScreen()),
     GoRoute(path: 'receive', builder: (context, state) => const ReceiveMoneyScreen()),
+    GoRoute(path: 'cards', builder: (context, state) => const CardsHomeScreen()),
   ]),
 ]);
 

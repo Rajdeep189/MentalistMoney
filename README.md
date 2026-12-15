@@ -290,3 +290,5 @@ All illustrations and the app icon are original artwork generated for this proje
 
 
 The simulator now includes local transfer, beneficiary, QR and incoming-credit demo flows. See [SIMULATOR.md](SIMULATOR.md) for scope and safety limitations.
+
+The Virtual Cards tab supports locally issued demo debit/credit cards, animated 3D flip, freeze state, card controls, spending limits, and simulated credit-bill payment. Card credentials are synthetic and stored on-device for the self-use demo; never use real credentials.
