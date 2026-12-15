@@ -9,10 +9,6 @@ rootProject.buildDir = "../build"
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
-subprojects {
-    project.evaluationDependsOn(":app")
-}
-
 // Flutter plugins inherit their own Android module compileSdk values, which can
 // lag behind the app's SDK and newer AndroidX AAR requirements. Keep every
 // Android subproject on the same installed compile SDK as the application.
