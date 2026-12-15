@@ -1,3 +1,5 @@
+> **Simulator foundation:** The Android entry point now launches the offline Aura banking demo. See [SIMULATOR.md](SIMULATOR.md) for its scope, limitations, and setup. The documentation below describes the previous MoneyMan app retained in this repository.
+
 # MoneyMan
 
 **Track every Money. Own your money.**
@@ -285,3 +287,8 @@ The same workflow then builds the release APK and publishes it to Releases.
 
 MIT. Fonts: Poppins (SIL Open Font License 1.1), bundled under `assets/fonts/`.
 All illustrations and the app icon are original artwork generated for this project.
+
+
+The simulator now includes local transfer, beneficiary, QR and incoming-credit demo flows. See [SIMULATOR.md](SIMULATOR.md) for scope and safety limitations.
+
+The Virtual Cards tab supports locally issued demo debit/credit cards, animated 3D flip, freeze state, card controls, spending limits, and simulated credit-bill payment. Card credentials are synthetic and stored on-device for the self-use demo; never use real credentials.
