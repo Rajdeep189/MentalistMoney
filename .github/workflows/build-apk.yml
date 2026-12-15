@@ -29,8 +29,8 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          # Flutter 3.38 ships Dart 3.10, matching pubspec.yaml's SDK floor.
-          flutter-version: 3.38.0
+          # Flutter 3.50 ships stable Dart 3.10, matching pubspec.yaml's SDK floor.
+          flutter-version: 3.50.3
           channel: stable
           cache: true
 
