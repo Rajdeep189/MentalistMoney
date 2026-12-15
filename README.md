@@ -1,88 +1,66 @@
-# mentalist — premium offline-first expense manager
+# Vaulta — 100% offline banking simulator
 
-`mentalist` is a Flutter (Dart) Android expense manager inspired by Paisa and
-top-tier FinTech apps. It combines a **neumorphic / claymorphic** warm-beige
-light UI with **3D skeuomorphic wallet cards**, a **perforated receipt** activity
-feed, a **floating pill dock** with a glowing neon active state, **dark-mode
-analytics** (consistency heatmap, streaks, glowing "Bia Analysis" card) and
-**frosted-glass invoice** sheets. Everything runs **100% offline** on a local
-SQLite database (sqflite) — no account, no network, no tracking.
+**Vaulta** is a Flutter (Dart) Android demo banking simulator with a premium
+fintech UI (dark glassmorphism + light analytics screens). Everything runs
+**100% offline** on-device: local SQLite (sqflite) + SharedPreferences —
+**zero cloud servers, zero external banking APIs, zero hardcoded demo data**.
+The app starts clean after onboarding with exactly the name, accounts and
+balances you enter yourself.
 
-## Screens (feature map)
+## Highlights
 
-| Step | Screen | What it does |
-| ---- | ------ | ------------ |
-| 1 | **Home** (`lib/ui/screens/home_screen.dart`) | Total balance + 7-day mini bar chart, horizontally scrollable carousel of 3D wallet cards (bank / credit card / cash) with parallax + tilt, and today's activity rendered as a perforated receipt with colorful tags and split avatars. |
-| 2 | **+ button** (`lib/ui/sheets/add_transaction_sheet.dart`) | Spring-animated bottom sheet: amount, expense/income/transfer segmented control, circular category icons, account chips, tags, and a **Bill Splitter** toggle that divides the amount across contacts. |
-| 3 | **Stats** (`lib/ui/screens/analytics_screen.dart`) | Deep dark mode: GitHub-style **Consistency heatmap**, **Current / Longest streak** counters with flame icons, fl_chart weekly spending bars, and a glowing **Bia Analysis** card whose insights are computed locally from your data. |
-| 4 | **Bills** (`lib/ui/screens/bills_screen.dart` + `lib/ui/sheets/invoice_detail_sheet.dart`) | Active subscriptions and pending bills. Tapping an unpaid bill opens a **frosted-glass (BackdropFilter)** sheet with the itemized invoice and a floating **Approve & Pay** button that marks it paid and logs the expense. |
-| 5 | **Budgets** (`lib/ui/screens/budgets_screen.dart`) | Neon savings-goal card + per-category budget cards with animated progress bars; a red **90% alert** state appears when a category nears its limit. |
+- **4 live-switchable themes** (persisted): Vaulta Midnight Glass (dark default,
+  frosted `BackdropFilter` surfaces + radiant mesh gradient), Pure Minimalist
+  Light, AMOLED Obsidian, and a Custom Accent Studio
+  (Cobalt / Emerald / Coral / Gold / Violet).
+- **Real local banking flows**: onboarding → home dashboard → virtual cards with
+  freeze/PIN/limits → transfers between accounts or beneficiaries → receipts
+  with QR + Code128 UTR barcode → insights with spending arcs → debts/EMIs,
+  invoices with PDF export, FD/RD deposits, savings boxes.
+- **Typography**: Plus Jakarta Sans (UI) + JetBrains Mono (card numbers, UTR,
+  invoice IDs) with tabular figures — both font families are **bundled** in
+  `google_fonts/` so rendering works fully offline.
+- **Multi-currency**: ₹ INR (`en_IN` lakh/crore grouping) by default, with
+  instant switch to USD $, EUR €, GBP £, NGN ₦ in Settings.
+- **Zero code generation**: manual models, manual SQLite mappers, manual
+  Riverpod StateNotifiers — `flutter pub get && flutter build apk` just works.
+- **Security**: optional 4-digit PIN app lock (iterative FNV hash, demo-grade)
+  + biometric unlock via `local_auth`.
 
-## Project structure
+## Feature-first structure
 
 ```
 lib/
-  main.dart                     # entry point (provider bootstrap)
-  app.dart                      # MaterialApp + theme
-  core/
-    theme/app_colors.dart       # palette (neumorphic beige + dark analytics)
-    theme/app_theme.dart        # Inter typeface, light theme engine
-    constants/app_categories.dart
-    utils/format.dart           # INR (en_IN) money + date formatting
-    utils/spring_sheet.dart     # easeOutBack spring bottom sheets
-  data/
-    models/                     # Transaction, Account, Budget, Subscription/InvoiceItem
-    db/database_helper.dart     # sqflite schema + CRUD (offline-first)
-  providers/app_provider.dart   # state + analytics (heatmap, streaks, Bia insights)
-  ui/
-    widgets/                    # NeumorphicCard, ReceiptPaper (CustomPaint zigzag),
-                                # Skeuomorphic3DCard (Matrix4 tilt/parallax), FloatingPillNavBar,
-                                # HeatmapCalendar, MiniBarChart, CategoryIcon, NeonProgressBar…
-    screens/                    # home, analytics (dark), bills, budgets, root_scaffold
-    sheets/                     # add_transaction_sheet, invoice_detail_sheet (frosted glass)
-assets/icon/                    # premium launcher icon (app_icon.png, app_icon_foreground.png)
-android/                        # full Android scaffolding incl. gradle wrapper
+├── core/
+│   ├── constants/   # category taxonomy
+│   ├── database/    # DbHelper (8-table SQLite), PrefsService
+│   ├── router/      # go_router graph (shell + branches)
+│   ├── services/    # local notifications, PDF builders
+│   ├── theme/       # app_themes, theme_controller, mesh_background
+│   ├── utils/       # currency_formatter, id_generator, haptics
+│   └── widgets/     # glass cards, progress rings, dot matrix, shell…
+├── models/          # 8 manual models with SQLite mappers
+├── providers/       # manual Riverpod StateNotifierProviders
+└── features/        # onboarding, auth, home, cards, debts, invoices,
+                     # transfer, receipt, insights, sandbox, settings
 ```
 
-## Build the release APK
-
-Prerequisites: Flutter SDK (stable) + Android Studio / Android SDK + a JDK 17.
+## Build
 
 ```bash
-# 1. Get dependencies
 flutter pub get
-
-# 2. Generate the premium launcher icon (mipmaps + adaptive icon)
-dart run flutter_launcher_icons
-
-# 3. (Optional) preview on a device/emulator with hot reload
-flutter run
-
-# 4. Build the release APK
-flutter build apk --release
-
-# 5. Output file
-ls -lh build/app/outputs/flutter-apk/app-release.apk
-
-# 6. Install on a connected device
-adb install build/app/outputs/flutter-apk/app-release.apk
+flutter analyze
+flutter test
+flutter build apk --release --split-per-abi
 ```
 
-> If `android/local.properties` or the Gradle wrapper is missing on a fresh
-> clone, run `flutter create --project-name mentalist --platforms=android .`
-> once — it restores platform scaffolding without touching `lib/`.
+Or use the bundled GitHub Actions workflow
+(`.github/workflows/build-apk.yml`) which analyzes, tests and uploads the APK
+artifacts on every push.
 
-For a signed Play-Store build, create a keystore and add a `signingConfig` in
-`android/app/build.gradle` (currently it signs with the debug key so
-`flutter run --release` works out of the box).
+## Sandbox
 
-## Notes
-
-- **Offline-first:** all data lives in `mentalist.db` (sqflite) in the app's
-  private documents directory. Demo data is seeded deterministically on first
-  launch so charts/heatmaps/streaks are populated immediately.
-- **Currency:** INR (₹) with Indian digit grouping via `intl` (`en_IN`).
-- **Animations:** `BouncingScrollPhysics` (iOS-style) on all scroll views,
-  `Curves.easeOutBack` spring bottom sheets, `Hero` transitions (FAB, balance,
-  invoice icons), and `Matrix4` perspective tilts + parallax on the wallet
-  carousel.
+The **Sandbox** screen (More → Sandbox & demo tools) offers one-tap generators
+for sample transactions, savings boxes, debts, invoices, deposits and
+beneficiaries — entirely opt-in, and everything can be erased from
+Settings → *Erase all data*.

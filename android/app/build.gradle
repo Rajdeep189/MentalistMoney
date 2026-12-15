@@ -20,8 +20,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.mentalist.money"
-        minSdk = flutter.minSdkVersion
+        applicationId = "com.vaulta.app"
+        minSdk = 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

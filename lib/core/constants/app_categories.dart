@@ -1,39 +1,40 @@
 import 'package:flutter/material.dart';
 
-/// A spending category with a circular geometric icon identity.
+/// A spending/income category with its icon + brand color.
 class AppCategory {
-  final String key;
-  final String label;
+  final String name;
   final IconData icon;
   final Color color;
-  final Color color2;
 
-  const AppCategory(this.key, this.label, this.icon, this.color, this.color2);
+  const AppCategory({required this.name, required this.icon, required this.color});
 }
 
-class Categories {
-  Categories._();
+/// The fixed category taxonomy used by transactions, insights and charts.
+class AppCategories {
+  static const List<AppCategory> all = [
+    AppCategory(name: 'Food & Dining', icon: Icons.restaurant, color: Color(0xFFF59E0B)),
+    AppCategory(name: 'Groceries', icon: Icons.shopping_basket, color: Color(0xFF22C55E)),
+    AppCategory(name: 'Transport', icon: Icons.directions_car, color: Color(0xFF3B82F6)),
+    AppCategory(name: 'Transfer', icon: Icons.swap_horiz, color: Color(0xFF8B5CF6)),
+    AppCategory(name: 'Entertainment', icon: Icons.movie, color: Color(0xFFEC4899)),
+    AppCategory(name: 'Shopping', icon: Icons.shopping_bag, color: Color(0xFF06B6D4)),
+    AppCategory(name: 'Bills & Utilities', icon: Icons.receipt_long, color: Color(0xFF64748B)),
+    AppCategory(name: 'Health', icon: Icons.favorite, color: Color(0xFFEF4444)),
+    AppCategory(name: 'Debt', icon: Icons.account_balance, color: Color(0xFFF97316)),
+    AppCategory(name: 'Education', icon: Icons.school, color: Color(0xFF6366F1)),
+    AppCategory(name: 'Income', icon: Icons.payments, color: Color(0xFF10B981)),
+    AppCategory(name: 'Investment', icon: Icons.trending_up, color: Color(0xFF14B8A6)),
+    AppCategory(name: 'Other', icon: Icons.category, color: Color(0xFF94A3B8)),
+  ];
 
-  static const food = AppCategory('food', 'Food & Dining', Icons.restaurant_rounded, Color(0xFFFF8A3D), Color(0xFFFF5E62));
-  static const transport = AppCategory('transport', 'Transport', Icons.directions_car_rounded, Color(0xFF4E9BFF), Color(0xFF2E6BF6));
-  static const shopping = AppCategory('shopping', 'Shopping', Icons.shopping_bag_rounded, Color(0xFFFF5EA8), Color(0xFFD63384));
-  static const groceries = AppCategory('groceries', 'Groceries', Icons.local_grocery_store_rounded, Color(0xFF34C77B), Color(0xFF1FA85C));
-  static const bills = AppCategory('bills', 'Bills & Utilities', Icons.receipt_long_rounded, Color(0xFF22B8CF), Color(0xFF0E8FA8));
-  static const entertainment = AppCategory('entertainment', 'Entertainment', Icons.movie_filter_rounded, Color(0xFF9B6BFF), Color(0xFF6C3DF4));
-  static const health = AppCategory('health', 'Health', Icons.favorite_rounded, Color(0xFFFF5E62), Color(0xFFE5484D));
-  static const salary = AppCategory('salary', 'Salary', Icons.account_balance_wallet_rounded, Color(0xFF2FBF71), Color(0xFF128A4C));
-  static const freelance = AppCategory('freelance', 'Freelance', Icons.work_rounded, Color(0xFFFFB020), Color(0xFFFF8A00));
-  static const transfer = AppCategory('transfer', 'Transfer', Icons.swap_horiz_rounded, Color(0xFF8A93A6), Color(0xFF5B6472));
-  static const other = AppCategory('other', 'Other', Icons.category_rounded, Color(0xFFB8A98A), Color(0xFF8A7B5E));
-
-  static const all = [food, transport, shopping, groceries, bills, entertainment, health, salary, freelance, transfer, other];
-  static const expense = [food, transport, shopping, groceries, bills, entertainment, health, other];
-  static const income = [salary, freelance, other];
-
-  static AppCategory byKey(String key) {
-    for (final c in all) {
-      if (c.key == key) return c;
+  static AppCategory byName(String name) {
+    for (final category in all) {
+      if (category.name == name) return category;
     }
-    return other;
+    return all.last;
   }
+
+  static Color colorFor(String name) => byName(name).color;
+
+  static IconData iconFor(String name) => byName(name).icon;
 }

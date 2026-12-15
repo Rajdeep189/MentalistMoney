@@ -1,39 +1,78 @@
-name: mentalist
-description: mentalist — a premium, offline-first expense manager with neumorphic UI, 3D wallet cards, receipt feeds, dark analytics and frosted-glass invoices.
+name: vaulta
+description: Vaulta — a 100% offline, self-use banking simulator. Zero cloud servers, zero external banking APIs, zero hardcoded demo data. Your money, your device, your rules.
 publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.3.0
+  sdk: ^3.10.0
 
 dependencies:
   flutter:
     sdk: flutter
-  provider: ^6.1.2          # state management
-  sqflite: ^2.3.3           # offline-first local SQLite database
-  path: ^1.9.0
-  path_provider: ^2.1.4
-  intl: ^0.19.0             # currency / date formatting (en_IN)
-  google_fonts: ^6.2.1      # Inter typeface
-  fl_chart: ^0.69.0         # analytics bar charts
+
+  # State management (manual StateNotifiers — no code generation)
+  flutter_riverpod: ^2.6.1
+
+  # Offline storage
+  sqflite: ^2.4.2
+  path: ^1.9.1
+  shared_preferences: ^2.3.4
+
+  # Routing
+  go_router: ^14.8.1
+
+  # Typography & formatting (fonts are bundled under google_fonts/ for
+  # true offline rendering; runtime fetching stays as a fallback)
+  google_fonts: ^6.2.1
+  intl: any
+
+  # Visuals & export
+  qr_flutter: ^4.1.0
+  barcode_widget: ^2.0.7
+  pdf: ^3.11.3
+  printing: ^5.14.0
+  share_plus: ^10.1.4
+
+  # Local notifications (on-device scheduling only)
+  flutter_local_notifications: ^17.2.4
+  timezone: ^0.10.0
+
+  # Biometric app lock
+  local_auth: ^2.3.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
-  flutter_launcher_icons: ^0.14.1
+  flutter_lints: ^5.0.0
 
 flutter:
   uses-material-design: true
-  assets:
-    - assets/icon/app_icon.png
-    - assets/icon/app_icon_foreground.png
 
-# Premium launcher icon generation (run: dart run flutter_launcher_icons)
-flutter_launcher_icons:
-  android: "ic_launcher"
-  ios: false
-  remove_alpha_ios: true
-  image_path: "assets/icon/app_icon.png"
-  adaptive_icon_background: "#F4EFE6"
-  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  assets:
+    - google_fonts/
+
+  # Declared directly as well, so the families resolve even without the
+  # google_fonts asset pipeline — guaranteeing offline rendering.
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: google_fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: google_fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: google_fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: google_fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: google_fonts/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
+    - family: JetBrainsMono
+      fonts:
+        - asset: google_fonts/JetBrainsMono-Regular.ttf
+          weight: 400
+        - asset: google_fonts/JetBrainsMono-Medium.ttf
+          weight: 500
+        - asset: google_fonts/JetBrainsMono-SemiBold.ttf
+          weight: 600
+        - asset: google_fonts/JetBrainsMono-Bold.ttf
+          weight: 700
