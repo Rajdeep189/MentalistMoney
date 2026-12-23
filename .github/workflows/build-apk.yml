@@ -47,7 +47,17 @@ jobs:
           exit $STATUS
 
       - name: Run tests
-        run: flutter test --reporter github
+        run: |
+          set +e
+          flutter test > test_report.txt 2>&1
+          STATUS=$?
+          set -e
+          cat test_report.txt
+          # Surface test failure details as annotations.
+          grep -E "Expected:|Actual:|which:|\[E\]" test_report.txt | head -10 | while IFS= read -r line; do
+            echo "::error::TEST: $line"
+          done
+          exit $STATUS
 
       - name: Build release APK
         run: flutter build apk --release
