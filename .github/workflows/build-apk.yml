@@ -31,7 +31,19 @@ jobs:
         run: flutter pub get
 
       - name: Analyze
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        run: |
+          flutter analyze --no-fatal-infos --no-fatal-warnings > analyze_report.txt 2>&1
+          STATUS=$?
+          cat analyze_report.txt
+          exit $STATUS
+
+      - name: Upload analyze report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analyze-report
+          path: analyze_report.txt
+          if-no-files-found: ignore
 
       - name: Run tests
         run: flutter test
