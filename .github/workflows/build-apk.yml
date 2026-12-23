@@ -60,7 +60,16 @@ jobs:
           exit $STATUS
 
       - name: Build release APK
-        run: flutter build apk --release
+        run: |
+          set +e
+          flutter build apk --release > build_report.txt 2>&1
+          STATUS=$?
+          set -e
+          tail -120 build_report.txt
+          grep -E "error:|FAILURE:|What went wrong|Execution failed|e: " build_report.txt | head -12 | while IFS= read -r line; do
+            echo "::error::BUILD: $line"
+          done
+          exit $STATUS
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
