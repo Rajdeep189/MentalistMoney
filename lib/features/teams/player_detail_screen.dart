@@ -7,6 +7,7 @@ import '../../core/utils/stats.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/common.dart';
 import '../../models/match.dart';
+import '../../models/player.dart';
 import '../../providers/matches_provider.dart';
 import '../../providers/players_provider.dart';
 import '../../providers/teams_provider.dart';

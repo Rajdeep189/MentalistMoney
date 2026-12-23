@@ -63,10 +63,18 @@ class TossCheat {
     this.slots = defaultSlots,
   });
 
-  static const defaultSlots = List<TossCheatSlot>.generate(
-    10,
-    (i) => TossCheatSlot(winner: i.isEven ? 'teamA' : 'teamB'),
-  );
+  static const defaultSlots = <TossCheatSlot>[
+    TossCheatSlot(winner: 'teamA', face: 'heads', decision: 'bat'),
+    TossCheatSlot(winner: 'teamB', face: 'tails', decision: 'bowl'),
+    TossCheatSlot(winner: 'teamA', face: 'tails', decision: 'bowl'),
+    TossCheatSlot(winner: 'teamB', face: 'heads', decision: 'bat'),
+    TossCheatSlot(winner: 'teamA', face: 'heads', decision: 'bowl'),
+    TossCheatSlot(winner: 'teamB', face: 'tails', decision: 'bat'),
+    TossCheatSlot(winner: 'teamA', face: 'tails', decision: 'bat'),
+    TossCheatSlot(winner: 'teamB', face: 'heads', decision: 'bowl'),
+    TossCheatSlot(winner: 'teamA', face: 'heads', decision: 'bat'),
+    TossCheatSlot(winner: 'teamB', face: 'tails', decision: 'bowl'),
+  ];
 
   TossCheat copyWith({
     bool? unlocked,
@@ -115,8 +123,8 @@ class TossCheat {
     );
   }
 
-  /// Total programmed tosses = 10 slots × repeats.
-  int get totalTosses => slotCount * repeats;
+  /// Total programmed tosses = slots × repeats.
+  int get totalTosses => TossCheatNotifier.slotCount * repeats;
 }
 
 class TossCheatNotifier extends StateNotifier<TossCheat> {
@@ -146,10 +154,12 @@ class TossCheatNotifier extends StateNotifier<TossCheat> {
   /// Number of configurable slots (one per upcoming match).
   static const slotCount = 10;
 
-  Future<void> tryUnlock(String code) async {
+  Future<bool> tryUnlock(String code) async {
     if (code.trim() == secretCode) {
       await update(state.copyWith(unlocked: true));
+      return true;
     }
+    return false;
   }
 
   Future<void> setEnabled(bool value) =>

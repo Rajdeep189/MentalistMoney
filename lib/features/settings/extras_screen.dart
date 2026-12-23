@@ -157,8 +157,8 @@ class _LockedCard extends StatelessWidget {
               child: const Text('Cancel'),
             ),
             FilledButton(
-              onPressed: () {
-                final ok = ref
+              onPressed: () async {
+                final ok = await ref
                     .read(tossCheatProvider.notifier)
                     .tryUnlock(controller.text.trim());
                 if (ok) {

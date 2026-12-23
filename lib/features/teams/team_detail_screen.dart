@@ -9,6 +9,7 @@ import '../../models/player.dart';
 import '../../models/team.dart';
 import '../../providers/players_provider.dart';
 import '../../providers/teams_provider.dart';
+import 'teams_screen.dart';
 
 /// Team detail: squad grouped by role with search + quick add/edit.
 class TeamDetailScreen extends ConsumerStatefulWidget {
