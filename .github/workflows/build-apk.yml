@@ -35,15 +35,14 @@ jobs:
           flutter analyze --no-fatal-infos --no-fatal-warnings > analyze_report.txt 2>&1
           STATUS=$?
           cat analyze_report.txt
+          # Emit analyzer errors as workflow annotations (readable via API).
+          grep -E "^\s*error •" analyze_report.txt | head -60 | while IFS= read -r line; do
+            FILE=$(echo "$line" | awk -F' • ' '{print $3}' | awk -F':' '{print $1}')
+            LN=$(echo "$line" | awk -F' • ' '{print $3}' | awk -F':' '{print $2}')
+            MSG=$(echo "$line" | awk -F' • ' '{print $2}')
+            echo "::error file=$FILE,line=$LN::$MSG"
+          done
           exit $STATUS
-
-      - name: Upload analyze report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: analyze-report
-          path: analyze_report.txt
-          if-no-files-found: ignore
 
       - name: Run tests
         run: flutter test
