@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.vaulta.app"
+        applicationId = "com.mentalist.cricketscorer"
         minSdk = 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

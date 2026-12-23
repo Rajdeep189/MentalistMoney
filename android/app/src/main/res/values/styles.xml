@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Theme applied to the Android Window while the process is starting
-         (matches the Vaulta Midnight Glass canvas #0A0E17). -->
+         (matches the Cricket Scorer dark canvas #121214). -->
     <style name="LaunchTheme" parent="@android:style/Theme.Black.NoActionBar">
         <item name="android:windowBackground">@drawable/launch_background</item>
     </style>

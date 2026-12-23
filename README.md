@@ -1,66 +1,51 @@
-# Vaulta — 100% offline banking simulator
+# 🏏 Cricket Scorer Pro
 
-**Vaulta** is a Flutter (Dart) Android demo banking simulator with a premium
-fintech UI (dark glassmorphism + light analytics screens). Everything runs
-**100% offline** on-device: local SQLite (sqflite) + SharedPreferences —
-**zero cloud servers, zero external banking APIs, zero hardcoded demo data**.
-The app starts clean after onboarding with exactly the name, accounts and
-balances you enter yourself.
+A complete, offline-first cricket scoring app for Android — ball-by-ball scoring,
+toss, scorecards, stats and deep Material You customization. Built with Flutter.
 
-## Highlights
+## Features
 
-- **4 live-switchable themes** (persisted): Vaulta Midnight Glass (dark default,
-  frosted `BackdropFilter` surfaces + radiant mesh gradient), Pure Minimalist
-  Light, AMOLED Obsidian, and a Custom Accent Studio
-  (Cobalt / Emerald / Coral / Gold / Violet).
-- **Real local banking flows**: onboarding → home dashboard → virtual cards with
-  freeze/PIN/limits → transfers between accounts or beneficiaries → receipts
-  with QR + Code128 UTR barcode → insights with spending arcs → debts/EMIs,
-  invoices with PDF export, FD/RD deposits, savings boxes.
-- **Typography**: Plus Jakarta Sans (UI) + JetBrains Mono (card numbers, UTR,
-  invoice IDs) with tabular figures — both font families are **bundled** in
-  `google_fonts/` so rendering works fully offline.
-- **Multi-currency**: ₹ INR (`en_IN` lakh/crore grouping) by default, with
-  instant switch to USD $, EUR €, GBP £, NGN ₦ in Settings.
-- **Zero code generation**: manual models, manual SQLite mappers, manual
-  Riverpod StateNotifiers — `flutter pub get && flutter build apk` just works.
-- **Security**: optional 4-digit PIN app lock (iterative FNV hash, demo-grade)
-  + biometric unlock via `local_auth`.
+- **Ball-by-ball scoring** — runs (0–6), wides, no-balls, byes, leg-byes, all
+  wicket types, run-outs with completed runs, instant undo, this-over strip,
+  CRR/RRR, innings break with target, results with trophy + share.
+- **Coin toss** — animated flip, caller chooses heads/tails, winner picks bat/bowl.
+- **Home** — calendar picker card (day-wise played/won/lost with trophy & loss
+  visuals), live/recent match, Runs/Wickets/Matches insight tiles with sliding
+  panels, Top batters/bowlers with corner expand buttons, team panel, and
+  colorized analytics bars (match-wise and date-wise).
+- **Matches / Teams / Stats** — search, filters, month grouping, "load more"
+  pagination (no infinite scroll), squad management by role, player profiles,
+  career leaderboards, best scores/spells, team standings.
+- **Full customization** — 9 color styles (Monochrome…Fruit Salad), System/Light/Dark
+  + Just black AMOLED, dynamic color, corners slider (sharp→extra round), blur
+  effects with sigma control, card styles (tonal/elevated/blur glass/outlined) +
+  card animations, and a completely stylable navigation bar (Liquid glass style,
+  alignment, action button position, tab content/labels, indicator shape,
+  selected tab, background, opacity, height).
+- **Sample data** — one tap loads a demo season; an "Exit sample data" banner
+  stays at the top until removed.
+- **Extras (Pro)** — a locked premium area behind a long-press lock + license
+  code.
+- **What's new** — update catalog with Material "(New)" badges and fixes list.
 
-## Feature-first structure
+## Privacy
 
-```
-lib/
-├── core/
-│   ├── constants/   # category taxonomy
-│   ├── database/    # DbHelper (8-table SQLite), PrefsService
-│   ├── router/      # go_router graph (shell + branches)
-│   ├── services/    # local notifications, PDF builders
-│   ├── theme/       # app_themes, theme_controller, mesh_background
-│   ├── utils/       # currency_formatter, id_generator, haptics
-│   └── widgets/     # glass cards, progress rings, dot matrix, shell…
-├── models/          # 8 manual models with SQLite mappers
-├── providers/       # manual Riverpod StateNotifierProviders
-└── features/        # onboarding, auth, home, cards, debts, invoices,
-                     # transfer, receipt, insights, sandbox, settings
-```
+100% offline. No internet permission, no accounts, no tracking — everything
+lives in a local SQLite database.
 
 ## Build
 
 ```bash
 flutter pub get
-flutter analyze
 flutter test
-flutter build apk --release --split-per-abi
+flutter build apk --release
 ```
 
-Or use the bundled GitHub Actions workflow
-(`.github/workflows/build-apk.yml`) which analyzes, tests and uploads the APK
-artifacts on every push.
+Every push builds `app-release.apk` via GitHub Actions (`.github/workflows/build-apk.yml`).
+Fonts are bundled locally (Poppins, OFL) so the build needs no font downloads.
 
-## Sandbox
+## Tech
 
-The **Sandbox** screen (More → Sandbox & demo tools) offers one-tap generators
-for sample transactions, savings boxes, debts, invoices, deposits and
-beneficiaries — entirely opt-in, and everything can be erased from
-Settings → *Erase all data*.
+Flutter + Riverpod (manual StateNotifiers), SQLite (sqflite), go_router,
+custom Material You theming. No code generation anywhere — everything is
+hand-written and CI-friendly.

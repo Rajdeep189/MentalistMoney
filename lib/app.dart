@@ -2,40 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
-import 'core/theme/theme_controller.dart';
-import 'providers/settings_provider.dart';
+import 'core/theme/app_theme.dart';
+import 'core/theme/appearance.dart';
 
-/// Global scroll behavior: every scrollable uses iOS-style bouncing physics
-/// per the design system (60/120fps-friendly overscroll).
-class BouncingScrollBehavior extends ScrollBehavior {
-  const BouncingScrollBehavior();
-
-  @override
-  ScrollPhysics getScrollPhysics(BuildContext context) =>
-      const BouncingScrollPhysics();
-}
-
-/// Vaulta root widget: live theme + router + localized formatting.
-class VaultaApp extends ConsumerWidget {
-  const VaultaApp({super.key});
+/// Cricket Scorer Pro root: live Material You theming + router.
+class CricketApp extends ConsumerWidget {
+  const CricketApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = ref.watch(vaultaThemeProvider);
+    final appearance = ref.watch(appearanceProvider);
     final router = ref.watch(routerProvider);
-    final settings = ref.watch(settingsProvider);
+
+    // Keep the context-free brightness helper in sync with the platform.
+    PlatformDispatcherBrightness.sync(MediaQuery.of(context));
 
     return MaterialApp.router(
-      title: settings.appName,
+      title: 'Cricket Scorer',
       debugShowCheckedModeBanner: false,
-      theme: theme.toThemeData(),
+      themeMode: themeModeOf(appearance),
+      theme: AppTheme.of(appearance, Brightness.light),
+      darkTheme: AppTheme.of(appearance, Brightness.dark),
       routerConfig: router,
       builder: (context, child) {
         return ScrollConfiguration(
-          behavior: const BouncingScrollBehavior(),
+          behavior: const _BouncingScrollBehavior(),
           child: child ?? const SizedBox.shrink(),
         );
       },
     );
   }
+}
+
+class _BouncingScrollBehavior extends ScrollBehavior {
+  const _BouncingScrollBehavior();
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) =>
+      const BouncingScrollPhysics();
 }

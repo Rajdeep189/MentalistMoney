@@ -1,10 +1,10 @@
-name: vaulta
-description: Vaulta — a 100% offline, self-use banking simulator. Zero cloud servers, zero external banking APIs, zero hardcoded demo data. Your money, your device, your rules.
+name: cricket_scorer_pro
+description: Cricket Scorer Pro — a complete offline cricket scoring app with toss, live ball-by-ball scoring, stats and Material You customization.
 publish_to: "none"
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
-  sdk: ^3.10.0
+  sdk: ^3.5.0
 
 dependencies:
   flutter:
@@ -21,24 +21,8 @@ dependencies:
   # Routing
   go_router: ^14.8.1
 
-  # Typography & formatting (fonts are bundled under google_fonts/ for
-  # true offline rendering; runtime fetching stays as a fallback)
-  google_fonts: ^6.2.1
-  intl: any
-
-  # Visuals & export
-  qr_flutter: ^4.1.0
-  barcode_widget: ^2.0.7
-  pdf: ^3.11.3
-  printing: ^5.14.0
+  # Share scorecards / summaries
   share_plus: ^10.1.4
-
-  # Local notifications (on-device scheduling only)
-  flutter_local_notifications: ^17.2.4
-  timezone: ^0.10.0
-
-  # Biometric app lock
-  local_auth: ^2.3.0
 
 dev_dependencies:
   flutter_test:
@@ -51,28 +35,16 @@ flutter:
   assets:
     - google_fonts/
 
-  # Declared directly as well, so the families resolve even without the
-  # google_fonts asset pipeline — guaranteeing offline rendering.
   fonts:
-    - family: PlusJakartaSans
+    - family: Poppins
       fonts:
-        - asset: google_fonts/PlusJakartaSans-Regular.ttf
+        - asset: google_fonts/Poppins-Regular.ttf
           weight: 400
-        - asset: google_fonts/PlusJakartaSans-Medium.ttf
+        - asset: google_fonts/Poppins-Medium.ttf
           weight: 500
-        - asset: google_fonts/PlusJakartaSans-SemiBold.ttf
+        - asset: google_fonts/Poppins-SemiBold.ttf
           weight: 600
-        - asset: google_fonts/PlusJakartaSans-Bold.ttf
+        - asset: google_fonts/Poppins-Bold.ttf
           weight: 700
-        - asset: google_fonts/PlusJakartaSans-ExtraBold.ttf
+        - asset: google_fonts/Poppins-ExtraBold.ttf
           weight: 800
-    - family: JetBrainsMono
-      fonts:
-        - asset: google_fonts/JetBrainsMono-Regular.ttf
-          weight: 400
-        - asset: google_fonts/JetBrainsMono-Medium.ttf
-          weight: 500
-        - asset: google_fonts/JetBrainsMono-SemiBold.ttf
-          weight: 600
-        - asset: google_fonts/JetBrainsMono-Bold.ttf
-          weight: 700

@@ -1,25 +1,43 @@
-// Platform-free sanity tests for the Vaulta project.
-// (The app itself uses sqflite / shared_preferences, which only run on a
-//  device or emulator, so widget tests are kept minimal here and full
-//  verification happens in the GitHub Actions APK build.)
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:vaulta/core/utils/currency_formatter.dart';
+import 'package:cricket_scorer_pro/core/utils/formatters.dart';
+import 'package:cricket_scorer_pro/core/widgets/app_card.dart';
+import 'package:cricket_scorer_pro/core/widgets/common.dart';
 
 void main() {
-  test('currency formatter sanity', () {
-    expect(CurrencyFormatter.symbolFor('INR'), '₹');
-    expect(CurrencyFormatter.symbolFor('USD'), r'$');
-    expect(CurrencyFormatter.symbolFor('EUR'), '€');
-    expect(CurrencyFormatter.symbolFor('GBP'), '£');
-    expect(CurrencyFormatter.symbolFor('NGN'), '₦');
-    expect(CurrencyFormatter.parse('1,234.50'), 1234.5);
-    expect(CurrencyFormatter.parse('not-a-number'), isNull);
+  testWidgets('AppCard renders its child', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AppCard(child: const Text('Cricket Scorer Pro')),
+        ),
+      ),
+    );
+    expect(find.text('Cricket Scorer Pro'), findsOneWidget);
   });
 
-  test('INR grouping uses lakh/crore commas', () {
-    final formatted = CurrencyFormatter.format(5400000, 'INR');
-    expect(formatted, contains('54,00,000'));
-    expect(formatted, startsWith('₹'));
+  testWidgets('EmptyState shows title and subtitle', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: EmptyState(
+            icon: Icons.sports_cricket_rounded,
+            title: 'No matches',
+            subtitle: 'Start one from Home.',
+          ),
+        ),
+      ),
+    );
+    expect(find.text('No matches'), findsOneWidget);
+    expect(find.text('Start one from Home.'), findsOneWidget);
+  });
+
+  test('Formatters handle scoring math', () {
+    expect(Fmt.overs(23), '3.5');
+    expect(Fmt.overs(0), '0.0');
+    expect(Fmt.economy(50, 24).toStringAsFixed(2), '12.50');
+    expect(Fmt.strikeRate(45, 30).toStringAsFixed(1), '150.0');
+    expect(Fmt.score(120, 7), '120/7');
   });
 }

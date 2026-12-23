@@ -2,165 +2,147 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/lock_screen.dart';
-import '../../features/cards/cards_screen.dart';
-import '../../features/debts/debts_screen.dart';
-import '../../features/deposits/deposits_screen.dart';
 import '../../features/home/home_screen.dart';
-import '../../features/home/transactions_screen.dart';
-import '../../features/insights/insights_screen.dart';
-import '../../features/invoices/invoices_screen.dart';
-import '../../features/onboarding/onboarding_screen.dart';
-import '../../features/receipt/receipt_screen.dart';
-import '../../features/sandbox/sandbox_screen.dart';
+import '../../features/match/match_detail_screen.dart';
+import '../../features/match/match_setup_screen.dart';
+import '../../features/match/result_screen.dart';
+import '../../features/match/scoring_screen.dart';
+import '../../features/match/toss_screen.dart';
+import '../../features/matches/matches_screen.dart';
+import '../../features/settings/about_screen.dart';
+import '../../features/settings/appearance_screen.dart';
+import '../../features/settings/data_screen.dart';
+import '../../features/settings/extras_screen.dart';
+import '../../features/settings/match_settings_screen.dart';
+import '../../features/settings/navigation_settings_screen.dart';
 import '../../features/settings/settings_screen.dart';
-import '../../features/transfer/transfer_screen.dart';
-import '../../providers/router_refresh_provider.dart';
-import '../../providers/settings_provider.dart';
-import '../widgets/vaulta_scaffold.dart';
+import '../../features/stats/stats_screen.dart';
+import '../../features/teams/player_detail_screen.dart';
+import '../../features/teams/team_detail_screen.dart';
+import '../../features/teams/teams_screen.dart';
+import '../widgets/app_shell.dart';
 
-/// Vaulta navigation graph.
-///
-/// - `/onboarding` and `/lock` sit outside the shell.
-/// - The shell hosts 5 branches: Home, Cards, Transfer, Insights, More.
-/// - `/receipt/:id` is a full-screen overlay route.
+/// Navigation graph: 5 shell branches + full-screen match flow routes.
 final routerProvider = Provider<GoRouter>((ref) {
-  final refresh = ref.watch(routerRefreshProvider);
-
   return GoRouter(
     initialLocation: '/home',
-    refreshListenable: refresh,
-    redirect: (context, state) {
-      final settings = ref.read(settingsProvider);
-      final unlocked = ref.read(sessionUnlockedProvider);
-      final location = state.matchedLocation;
-
-      // Still hydrating preferences — hold on the onboarding splash.
-      if (!settings.isLoaded) {
-        return location == '/onboarding' ? null : '/onboarding';
-      }
-
-      if (!settings.onboardingDone) {
-        return location == '/onboarding' ? null : '/onboarding';
-      }
-
-      if (settings.lockEnabled && !unlocked && location != '/lock') {
-        return '/lock';
-      }
-
-      if (location == '/onboarding' || location == '/lock') {
-        return '/home';
-      }
-
-      return null;
-    },
     routes: [
       GoRoute(
-        path: '/onboarding',
-        pageBuilder: (context, state) => const MaterialPage(
-          child: OnboardingScreen(),
-        ),
+        path: '/new-match',
+        pageBuilder: (context, state) =>
+            const MaterialPage(child: MatchSetupScreen()),
       ),
       GoRoute(
-        path: '/lock',
-        pageBuilder: (context, state) => const MaterialPage(
-          child: LockScreen(),
-        ),
+        path: '/toss',
+        pageBuilder: (context, state) => const MaterialPage(child: TossScreen()),
       ),
       GoRoute(
-        path: '/receipt/:id',
+        path: '/scoring',
+        pageBuilder: (context, state) =>
+            const MaterialPage(child: ScoringScreen()),
+      ),
+      GoRoute(
+        path: '/result',
+        pageBuilder: (context, state) =>
+            const MaterialPage(child: ResultScreen()),
+      ),
+      GoRoute(
+        path: '/match/:id',
         pageBuilder: (context, state) => MaterialPage(
-          child: ReceiptScreen(transactionId: int.parse(state.pathParameters['id'] ?? '0')),
+          child: MatchDetailScreen(
+            matchId: int.parse(state.pathParameters['id'] ?? '0'),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/player/:id',
+        pageBuilder: (context, state) => MaterialPage(
+          child: PlayerDetailScreen(
+            playerId: int.parse(state.pathParameters['id'] ?? '0'),
+          ),
         ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
-            VaultaScaffold(navigationShell: navigationShell),
+            AppShell(navigationShell: navigationShell),
         branches: [
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/home',
-                pageBuilder: (context, state) => const MaterialPage(
-                  child: HomeScreen(),
-                ),
-                routes: [
-                  GoRoute(
-                    path: 'transactions',
-                    pageBuilder: (context, state) => const MaterialPage(
-                      child: TransactionsScreen(),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/home',
+              pageBuilder: (context, state) =>
+                  const MaterialPage(child: HomeScreen()),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/matches',
+              pageBuilder: (context, state) =>
+                  const MaterialPage(child: MatchesScreen()),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/teams',
+              pageBuilder: (context, state) =>
+                  const MaterialPage(child: TeamsScreen()),
+              routes: [
+                GoRoute(
+                  path: ':id',
+                  pageBuilder: (context, state) => MaterialPage(
+                    child: TeamDetailScreen(
+                      teamId: int.parse(state.pathParameters['id'] ?? '0'),
                     ),
                   ),
-                ],
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/cards',
-                pageBuilder: (context, state) => const MaterialPage(
-                  child: CardsScreen(),
                 ),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/transfer',
-                pageBuilder: (context, state) => const MaterialPage(
-                  child: TransferScreen(),
+              ],
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/stats',
+              pageBuilder: (context, state) =>
+                  const MaterialPage(child: StatsScreen()),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/settings',
+              pageBuilder: (context, state) =>
+                  const MaterialPage(child: SettingsScreen()),
+              routes: [
+                GoRoute(
+                  path: 'appearance',
+                  pageBuilder: (context, state) =>
+                      const MaterialPage(child: AppearanceScreen()),
                 ),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/insights',
-                pageBuilder: (context, state) => const MaterialPage(
-                  child: InsightsScreen(),
+                GoRoute(
+                  path: 'navigation',
+                  pageBuilder: (context, state) =>
+                      const MaterialPage(child: NavigationSettingsScreen()),
                 ),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/more',
-                pageBuilder: (context, state) => const MaterialPage(
-                  child: SettingsScreen(),
+                GoRoute(
+                  path: 'match',
+                  pageBuilder: (context, state) =>
+                      const MaterialPage(child: MatchSettingsScreen()),
                 ),
-                routes: [
-                  GoRoute(
-                    path: 'debts',
-                    pageBuilder: (context, state) => const MaterialPage(
-                      child: DebtsScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path: 'invoices',
-                    pageBuilder: (context, state) => const MaterialPage(
-                      child: InvoicesScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path: 'deposits',
-                    pageBuilder: (context, state) => const MaterialPage(
-                      child: DepositsScreen(),
-                    ),
-                  ),
-                  GoRoute(
-                    path: 'sandbox',
-                    pageBuilder: (context, state) => const MaterialPage(
-                      child: SandboxScreen(),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+                GoRoute(
+                  path: 'data',
+                  pageBuilder: (context, state) =>
+                      const MaterialPage(child: DataScreen()),
+                ),
+                GoRoute(
+                  path: 'extras',
+                  pageBuilder: (context, state) =>
+                      const MaterialPage(child: ExtrasScreen()),
+                ),
+                GoRoute(
+                  path: 'about',
+                  pageBuilder: (context, state) =>
+                      const MaterialPage(child: AboutScreen()),
+                ),
+              ],
+            ),
+          ]),
         ],
       ),
     ],
