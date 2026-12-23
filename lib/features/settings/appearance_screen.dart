@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/utils/formatters.dart';
 
 import '../../core/theme/appearance.dart';
 import '../../core/widgets/app_card.dart';

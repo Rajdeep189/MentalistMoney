@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/home/whats_new_sheet.dart';
+import '../../providers/updates_provider.dart';
 import '../theme/appearance.dart';
 import '../utils/formatters.dart';
 import '../utils/sample_data.dart';

@@ -188,12 +188,13 @@ class _InsightPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
     final data = ref.watch(matchesProvider);
-    var matches = date == null ? data.matches : data.matchesOn(date);
+    final day = date;
+    var matches = day == null ? data.matches : data.matchesOn(day);
 
     final title = switch (kind) {
       _PanelKind.runs => 'Top scoring matches',
       _PanelKind.wickets => 'Matches with most wickets',
-      _PanelKind.matches => date == null ? 'All matches' : 'Matches on ${Fmt.dateShort(date!)}',
+      _PanelKind.matches => day == null ? 'All matches' : 'Matches on ${Fmt.dateShort(day)}',
     };
 
     if (kind == _PanelKind.runs) {
