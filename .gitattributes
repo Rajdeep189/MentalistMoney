@@ -1,0 +1,7 @@
+# Normalize line endings
+* text=auto
+*.bat text eol=crlf
+android/gradlew text eol=lf
+*.png binary
+*.ttf binary
+*.jar binary
