@@ -69,6 +69,9 @@ jobs:
           grep -E "error:|FAILURE:|What went wrong|Execution failed|e: " build_report.txt | head -12 | while IFS= read -r line; do
             echo "::error::BUILD: $line"
           done
+          tail -40 build_report.txt | while IFS= read -r line; do
+            echo "::notice::BUILDLOG: $line"
+          done
           exit $STATUS
 
       - name: Upload APK artifact
